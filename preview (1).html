@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#21130e;color:#f7e4bb;font-family:Georgia,serif}
+main{position:relative;min-height:100vh;overflow:hidden;background:radial-gradient(ellipse at 50% 36%,#70412788,transparent 68%),repeating-linear-gradient(178deg,#ffffff03 0px,#ffffff03 2px,#00000008 3px,#00000008 5px),linear-gradient(125deg,#23130e,#482719 48%,#20110c)}
+.lights{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.light{position:absolute;border-radius:50%;background:#ffe5a1;box-shadow:0 0 9px 3px #ffbd57,0 0 24px 8px #e9913355;animation:glow 3s infinite alternate}
+@keyframes glow{from{opacity:.3}to{opacity:1}}
+.cover{text-align:center;position:relative;z-index:2;padding:55px 20px 65px;transition:opacity .6s}
+.brand{font:11px Arial,sans-serif;letter-spacing:3px;color:#e5c58e;line-height:1.8}
+.star{font-size:25px;color:#e9c078;margin:17px 0}
+h1{font-size:clamp(32px,6vw,50px);font-weight:400;font-style:italic;margin:0 0 12px;color:#fff2d4}
+.sub{font-size:16px;font-style:italic;line-height:1.6;color:#dec7a4;margin:0 auto 45px}
+.envelope{width:min(88%,420px);aspect-ratio:1.68;margin:0 auto;position:relative;border:0;display:block;padding:0;background:#c9a26d;cursor:pointer;perspective:1000px;box-shadow:0 20px 35px #0008;border-radius:4px;transition:transform .4s}
+.envelope:hover{transform:translateY(-5px)}
+.envelope:focus-visible{outline:3px solid #f7d48e;outline-offset:8px}
+.note{position:absolute;left:5%;width:90%;height:90%;bottom:5%;background:#fffaeb;border:1px solid #e8d2a9;display:flex;align-items:flex-start;justify-content:center;padding:23px 5px;color:#76512e;font:italic 20px Georgia;transition:transform 1s .75s;z-index:2}
+.front,.left,.right,.flap{position:absolute;inset:0}
+.left{background:linear-gradient(120deg,#f9e5bf,#d5b17d);clip-path:polygon(0 0,56% 55%,0 100%);z-index:3}
+.right{background:linear-gradient(240deg,#fff0cf,#d6b27a);clip-path:polygon(100% 0,44% 55%,100% 100%);z-index:3}
+.front{background:linear-gradient(#ecd0a1,#ffebc7);clip-path:polygon(0 100%,50% 40%,100% 100%);z-index:4}
+.flap{background:linear-gradient(#fff0ce,#e7c28b);clip-path:polygon(0 0,100% 0,50% 59%);transform-origin:top;transition:transform .8s .15s,z-index 0s .55s;z-index:5}
+.seal{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);width:18%;aspect-ratio:1;border-radius:48% 52% 49% 53%;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#c34b39,#8e211a 55%,#59130f);box-shadow:0 4px 6px #54200e77,inset 0 0 0 3px #b13b27,inset 0 0 0 5px #781b13;z-index:6;color:#f3d099;font:bold clamp(13px,3vw,20px) Georgia;transition:.4s}
+.seal:before{content:"";position:absolute;inset:12%;border:1px solid #d98f62;border-radius:50%}
+.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.65)}
+.open .flap{transform:rotateX(180deg);z-index:1}
+.open .note{transform:translateY(-83%)}
+.action{margin:40px auto 12px;border:1px solid #d3ad6b;background:#194d39;color:#fff1ce;font:16px Georgia;padding:15px 34px;border-radius:30px;cursor:pointer;box-shadow:0 5px 20px #0003}
+.action:hover{background:#27654b}
+.hint{font:11px Arial;letter-spacing:1.5px;color:#c5a981;margin-top:20px}
+.letter{position:relative;z-index:2;width:min(94%,680px);margin:28px auto;padding:clamp(27px,7vw,65px);background:linear-gradient(105deg,#f5e6ca,#fffaf0 35%,#f9efd9);color:#483322;box-shadow:0 20px 50px #0007;border-radius:3px;animation:reveal 1s ease both}
+.letter:before{content:"";position:absolute;inset:12px;border:1px solid #c7a76d99;pointer-events:none}
+@keyframes reveal{from{opacity:0;transform:translateY(80px) scale(.9)}to{opacity:1;transform:none}}
+.letter header{text-align:center;margin-bottom:35px}
+.letter h2{font-size:clamp(26px,5vw,38px);font-weight:400;color:#174e3b;margin:15px 0;letter-spacing:1px}
+.letter header em{color:#85522f;font-size:17px;line-height:1.6}
+.letter p{font-size:17px;line-height:1.85;margin:0 0 20px}
+.letter .quote{text-align:center;font-size:23px;font-style:italic;color:#8a3328;line-height:1.55;padding:20px 5px;border-top:1px solid #c9aa75;border-bottom:1px solid #c9aa75;margin:30px 0}
+.letter .sign{font-size:29px;font-style:italic;color:#174e3b}
+.letter footer{text-align:center;margin-top:35px;color:#88683d;font:10px/2 Arial;letter-spacing:2px}
+.back{display:block;margin:0 auto 35px;background:transparent;border:1px solid #b99360;color:#f6deb4;padding:13px 27px;border-radius:28px;cursor:pointer;font:15px Georgia;position:relative;z-index:2}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="lights" id="lights"></div>
+<section class="cover" id="cover">
+<div class="brand">ROMBLON STATE UNIVERSITY</div>
+<div class="star">✧　✦　✧</div>
+<h1>A Message from Home</h1>
+<p class="sub">A Letter to Every RSUvian,<br>Wherever You May Be</p>
+<button class="envelope" id="envelope" aria-label="Open your letter">
+<span class="note">Dear RSUvian,</span>
+<span class="left"></span><span class="right"></span>
+<span class="front"></span><span class="flap"></span>
+<span class="seal">RSU</span>
+</button>
+<button class="action" id="open">Open Your Letter</button>
+<div class="hint">WITH LOVE FROM YOUR RSU FAMILY</div>
+</section>
+<div id="reading" hidden>
+<article class="letter">
+<header>
+<div style="font:10px Arial;letter-spacing:2px;color:#96703d">ROMBLON STATE UNIVERSITY</div>
+<div style="color:#b18b4c;font-size:23px;margin-top:15px">✧　✦　✧</div>
+<h2 id="heading" tabindex="-1">A Message from Home</h2>
+<em>A Letter to Every RSUvian,<br>Wherever You May Be</em>
+</header>
+<p><strong>Dear RSUvian,</strong></p>
+<p>If this message has found its way to you, we hope it brings you a little closer to home.</p>
+<p><em>Do you still remember your days at Romblon State University?</em></p>
+<p>The classrooms where you learned, the hallways where you shared laughter with friends, the teachers who believed in you, the challenges that tested your determination, and the little moments that eventually became treasured memories?</p>
+<p>Perhaps those days seem like a lifetime ago. Perhaps life has taken you to different places, introduced you to new people, and led you toward dreams you once only imagined.</p>
+<p>Some of you may now be building careers, raising families, managing businesses, serving communities, or pursuing new adventures. Others may still be finding their way, overcoming challenges, and discovering what life has in store for them.</p>
+<p>Wherever you are in your journey, we want you to know something:</p>
+<p class="quote">You are never too far away to be part of home.</p>
+<p>Here at RSU, you are more than a name in our list of graduates. You are part of our story. Your achievements make us proud, your contributions make a difference, and your journey reminds us why we continue to teach, inspire, and prepare future generations.</p>
+<p>We may not always see you walking through our campus, sitting in our classrooms, or joining university activities, but you remain an important part of this community.</p>
+<p>As another year comes to a close, we hope you take a moment to appreciate how far you have come. Celebrate your victories, learn from your challenges, cherish the people who have journeyed with you, and never stop believing in the possibilities ahead.</p>
+<p>And whenever you look back and remember where your journey began, we hope you remember RSU with the same warmth and affection with which we remember you.</p>
+<p class="quote">Because home is not always a place you return to. Sometimes, it is a place that will always welcome you, wherever life takes you.</p>
+<p>As we welcome 2027, may you find more reasons to smile, more opportunities to grow, more strength to overcome life's challenges, and more moments worth remembering.</p>
+<p>From all of us here at Romblon State University, thank you for being part of our journey.</p>
+<p style="text-align:center;color:#174e3b;font-size:21px"><strong>Once an RSUvian, always an RSUvian.</strong></p>
+<p>With love, pride, and gratitude,</p>
+<p class="sign">Your RSU Family</p>
+<footer>✦<br>ROMBLON STATE UNIVERSITY<br>RSU CARES · DECEMBER 2026</footer>
+</article>
+<button class="back" id="back">Return to envelope</button>
+</div>
+</main>
+<script>
+const byId=id=>document.getElementById(id);
+for(let i=0;i<38;i++){
+let l=document.createElement('i');
+l.className='light';
+let s=2+Math.random()*4;
+l.style.cssText=`width:${s}px;height:${s}px;left:${i%2?Math.random()*13:87+Math.random()*13}%;top:${Math.random()*100}%;animation-delay:-${Math.random()*3}s`;
+byId('lights').appendChild(l);
+}
+function openLetter(){
+if(byId('envelope').classList.contains('open'))return;
+byId('envelope').classList.add('open');
+let reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+setTimeout(()=>byId('cover').style.opacity='0',reduced?0:1500);
+setTimeout(()=>{
+byId('cover').hidden=true;
+byId('reading').hidden=false;
+window.scrollTo(0,0);
+byId('heading').focus({preventScroll:true});
+},reduced?0:2100);
+}
+byId('open').onclick=openLetter;
+byId('envelope').onclick=openLetter;
+byId('back').onclick=()=>{
+byId('reading').hidden=true;
+byId('cover').hidden=false;
+byId('cover').style.opacity='1';
+byId('envelope').classList.remove('open');
+window.scrollTo(0,0);
+byId('envelope').focus({preventScroll:true});
+};
+</script>
+</body>
+</html>
